@@ -39,6 +39,50 @@
     @keyframes railScan { 0% { background-position: 0 170%; } 100% { background-position: 0 -70%; } }
     @keyframes dotPulse { 0%, 100% { box-shadow: 0 0 0 0 hsl(239 84% 67% / 0.45); } 55% { box-shadow: 0 0 0 7px hsl(239 84% 67% / 0); } }
   
+    .route-wrap { position: relative; }
+    .route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3.11%; margin: 12px 0 0; padding: 0; list-style: none; }
+    .route-stop { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1); }
+    .route-stop:hover { transform: translateX(6px); }
+    .route-map { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: hsl(239 84% 67%); stroke-width: 2.5; }
+    .route-map.tall { display: none; }
+    .route-path { stroke-opacity: 0.28; stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+    .route-trail { stroke-dasharray: 100 100; animation: routeTrail 11s infinite; }
+    .route-dot { fill: hsl(239 84% 67%); stroke-width: 3; transition: r 0.25s; animation: routeDot1 11s infinite; }
+    .route-dot.d2 { animation-name: routeDot2; }
+    .route-dot.d3 { animation-name: routeDot3; }
+    .route-wrap:has(.route-stop:nth-child(1):hover) .d1, .route-wrap:has(.route-stop:nth-child(2):hover) .d2, .route-wrap:has(.route-stop:nth-child(3):hover) .d3 { fill: hsl(239 84% 67%) !important; r: 9.5px; }
+    .route-plane { fill: hsl(239 84% 67%); stroke: hsl(220 6% 93%); stroke-width: 2; stroke-linejoin: round; paint-order: stroke; offset-path: path('M9 18 L318.3 18 L627.7 18'); offset-distance: 75%; offset-rotate: auto; animation: routePlane 11s infinite; }
+    .tall .route-plane { --plane: 1.2; offset-path: path('M16 11 L16 111 L16 211'); }
+    @keyframes routePlane {
+      0% { offset-distance: 0%; opacity: 0; transform: scale(0.3); }
+      5% { offset-distance: 0%; opacity: 0; transform: scale(0.3); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+      13%, 28% { opacity: 1; transform: scale(var(--plane, 1.45)); }
+      35% { opacity: 0; transform: scale(0.3); }
+      39%, 44% { offset-distance: 50%; opacity: 0; transform: scale(0.3); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+      52%, 67% { opacity: 1; transform: scale(var(--plane, 1.45)); }
+      74%, 100% { opacity: 0; transform: scale(0.3); }
+      78%, 100% { offset-distance: 100%; }
+    }
+    @keyframes routeTrail {
+      0%, 5% { stroke-dashoffset: 100; opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+      39%, 44% { stroke-dashoffset: 50; animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+      78% { stroke-dashoffset: 0; }
+      92% { stroke-dashoffset: 0; opacity: 1; }
+      97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes routeDot1 { 0% { fill: hsl(220 6% 93%); } 5%, 92% { fill: hsl(239 84% 67%); } 97%, 100% { fill: hsl(220 6% 93%); } }
+    @keyframes routeDot2 { 0%, 32% { fill: hsl(220 6% 93%); } 35%, 92% { fill: hsl(239 84% 67%); } 97%, 100% { fill: hsl(220 6% 93%); } }
+    @keyframes routeDot3 { 0%, 71% { fill: hsl(220 6% 93%); } 74%, 92% { fill: hsl(239 84% 67%); } 97%, 100% { fill: hsl(220 6% 93%); } }
+    @media (max-width: 760px) {
+      .route-map.wide { display: none; }
+      .route-map.tall { display: block; position: absolute; top: 0; left: 0; width: 32px; height: 222px; }
+      .route { grid-template-columns: 1fr; row-gap: 32px; margin: 0; padding-left: 44px; }
+      .route-stop { min-height: 68px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .route-map * { animation: none !important; transition: none; }
+      .route-stop { transition: none; }
+    }
     @media (max-width: 760px) {
       [style*="grid-template-columns: repeat(3, 1fr)"],
       [style*="grid-template-columns: repeat(2, minmax(0, 1fr))"],
@@ -207,7 +251,7 @@
     <div style="position: absolute; top: 8%; left: -140px; width: 520px; height: 520px; border-radius: 50%; background: hsl(239 84% 67% / 0.13); filter: blur(110px); animation: drift1 26s ease-in-out infinite; pointer-events: none;"></div>
     <div style="position: absolute; bottom: -120px; right: -100px; width: 480px; height: 480px; border-radius: 50%; background: hsl(187 86% 53% / 0.12); filter: blur(110px); animation: drift3 30s ease-in-out infinite; pointer-events: none;"></div>
     <div style="position: relative; max-width: 900px; margin: 0 auto;">
-      <div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(239 84% 67%); margin-bottom: 40px;">Experience</div>
+      <div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(239 84% 67%); margin-bottom: 40px;">Work Experience in the US</div>
       <div style="position: relative;">
         <div style="position: absolute; left: 5px; top: 10px; bottom: 10px; width: 2px; background: hsl(240 6% 85%); overflow: hidden; border-radius: 2px;">
           <div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, transparent, hsl(239 84% 67%), hsl(187 86% 53%), transparent); background-size: 100% 45%; background-repeat: no-repeat; animation: railScan 5s linear infinite;"></div>
@@ -229,6 +273,44 @@
             </div>
           </div>
         </sc-for>
+      </div>
+      <div style="margin-top: 72px; padding-top: 48px; border-top: 1px solid hsl(240 6% 85%);">
+        <div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(239 84% 67%); margin-bottom: 32px;">Three Countries, Diverse Experience</div>
+        <div class="route-wrap">
+          <svg class="route-map wide" viewBox="0 0 900 36" aria-hidden="true">
+            <path class="route-path" d="M9 18 L318.3 18 L627.7 18"></path>
+            <path class="route-trail" pathLength="100" d="M9 18 L318.3 18 L627.7 18"></path>
+            <circle class="route-dot d1" cx="9" cy="18" r="7.5"></circle>
+            <circle class="route-dot d2" cx="318.3" cy="18" r="7.5"></circle>
+            <circle class="route-dot d3" cx="627.7" cy="18" r="7.5"></circle>
+            <path class="route-plane" d="M13 0C13-1.6 11-2 9-2L4-2L-2-11L-4.6-11L-1.6-2L-7-2L-9.4-5L-11.4-5L-10 0L-11.4 5L-9.4 5L-7 2L-1.6 2L-4.6 11L-2 11L4 2L9 2C11 2 13 1.6 13 0Z"></path>
+          </svg>
+          <svg class="route-map tall" viewBox="0 0 32 222" aria-hidden="true">
+            <path class="route-path" d="M16 11 L16 111 L16 211"></path>
+            <path class="route-trail" pathLength="100" d="M16 11 L16 111 L16 211"></path>
+            <circle class="route-dot d1" cx="16" cy="11" r="7.5"></circle>
+            <circle class="route-dot d2" cx="16" cy="111" r="7.5"></circle>
+            <circle class="route-dot d3" cx="16" cy="211" r="7.5"></circle>
+            <path class="route-plane" d="M13 0C13-1.6 11-2 9-2L4-2L-2-11L-4.6-11L-1.6-2L-7-2L-9.4-5L-11.4-5L-10 0L-11.4 5L-9.4 5L-7 2L-1.6 2L-4.6 11L-2 11L4 2L9 2C11 2 13 1.6 13 0Z"></path>
+          </svg>
+        <ol class="route">
+          <li class="route-stop">
+            <div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 3px; letter-spacing: -0.01em;">Shenzhen, China</div>
+            <div style="font-size: 14px; color: hsl(239 84% 67%); margin-bottom: 4px;">Design Assistant</div>
+            <div style="font-size: 14px; line-height: 1.55; color: hsl(240 5% 38%);">Landscape design firm</div>
+          </li>
+          <li class="route-stop">
+            <div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 3px; letter-spacing: -0.01em;">Manila, Philippines</div>
+            <div style="font-size: 14px; color: hsl(239 84% 67%); margin-bottom: 4px;">VIP Customer Support</div>
+            <div style="font-size: 14px; line-height: 1.55; color: hsl(240 5% 38%);">Mandarin-speaking clients</div>
+          </li>
+          <li class="route-stop">
+            <div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 3px; letter-spacing: -0.01em;">San Francisco Bay Area</div>
+            <div style="font-size: 14px; color: hsl(239 84% 67%); margin-bottom: 4px;">Research, Data &amp; Operations</div>
+            <div style="font-size: 14px; line-height: 1.55; color: hsl(240 5% 38%);">Where I work now</div>
+          </li>
+        </ol>
+        </div>
       </div>
     </div>
   </section>
