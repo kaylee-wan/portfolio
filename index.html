@@ -169,10 +169,10 @@
       </div>
     </div>
   </section>
-  </div><section id="about" style="padding: 40px 64px 40px; max-width: 1200px; margin: 0 auto;">
+  </div><section id="about" style="scroll-margin-top: 60px; padding: 40px 64px 40px; max-width: 1200px; margin: 0 auto;">
     <div style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(239 84% 67%); margin-bottom: 16px;">About</div>
     <div style="display: flex; flex-direction: column; gap: 36px;">
-      <p style="font-size: 20px; line-height: 1.7; color: hsl(240 5% 24%); margin: 0;">I’m a UC Berkeley Data Science graduate working across research, data, and operations. Right now, I’m a robot operator at Physical Intelligence, where I operate robots to collect task demonstrations for training robotic AI models, following detailed protocols and keeping careful records. Before that, at UCSF Neuroscape, I prepared and validated research data, reconciled study documentation, and produced manuscript tables and figures for a seven-site study published in JMIR Serious Games, on which I am second author.</p><p style="font-size: 20px; line-height: 1.7; color: hsl(240 5% 24%); margin: 0;">I also have experience organizing people and schedules. As a Lead Orientation Leader at UC Berkeley’s International Office, I coordinated about 15 Orientation Leaders per event and supported onboarding for 1,000+ international students. Earlier, at Berkeley City College’s Learning Resource Center, I managed 450+ tutoring appointments per semester, resolved booking conflicts, and trained incoming staff.</p><p style="font-size: 20px; line-height: 1.7; color: hsl(240 5% 24%); margin: 0;">I like work that involves both people and data. I ask a lot of questions, and I like finding out where a problem started. I’ve lived and worked in China, the Philippines, and the U.S.</p>
+      <p style="font-size: 20px; line-height: 1.7; color: hsl(240 5% 24%); margin: 0;">I’m a UC Berkeley Data Science graduate working across research, data, and operations. Right now, I’m a robot operator at Physical Intelligence, collecting task demonstrations used to train AI models. I follow detailed protocols and keep careful records. Before that, at UCSF Neuroscape, I prepared and validated research data and co-conducted the statistical analysis for a seven-site study. I’m second author on the paper, published in JMIR Serious Games.</p><p style="font-size: 20px; line-height: 1.7; color: hsl(240 5% 24%); margin: 0;">I also have experience organizing people and schedules. As a Lead Orientation Leader at UC Berkeley’s International Office, I coordinated about 15 Orientation Leaders per event and supported onboarding for 1,000+ international students. Earlier, at Berkeley City College’s Learning Resource Center, I managed 450+ tutoring appointments per semester, resolved booking conflicts, and trained incoming staff.</p><p style="font-size: 20px; line-height: 1.7; color: hsl(240 5% 24%); margin: 0;">I like work that involves both people and data. I ask a lot of questions, and I like finding out where a problem started. I’ve lived and worked in China, the Philippines, and the U.S.</p>
       <div style="display: flex; flex-direction: column; gap: 20px;">
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
         <div style="background: hsl(0 0% 100%); border: 1px solid hsl(240 6% 85%); border-radius: 14px; padding: 26px 24px; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;" style-hover="transform: translateY(-4px); box-shadow: 0 12px 28px hsl(239 84% 67% / 0.12); border-color: hsl(239 84% 67% / 0.4);">
@@ -356,6 +356,9 @@ class Component extends DCLogic {
     this.timer = setTimeout(tick, 2000);
     this.startSnakes();
     this.startCursor();
+    // The page renders after the browser looks for #projects etc., so jump there now.
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target && window.scrollY === 0) requestAnimationFrame(() => target.scrollIntoView());
   }
   emailMe = (e) => {
     const addr = 'liwan@berkeley.edu';
