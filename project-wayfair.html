@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Agents for Market Intelligence — Wayfair | Kaylee Wan</title>
-<meta name="description" content="Fixing and finishing five n8n workflows around a single Wayfair category — shag rugs — to turn competitor and trend data into a usable market-intelligence pipeline.">
+<meta name="description" content="Five n8n workflows built for one Wayfair category, shag rugs: a moodboard generator, trend and competitor research, campaign content, and a category dashboard.">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -82,13 +82,13 @@
     <div>
       <p style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7f187f; margin: 0 0 28px;">Wayfair externship · Business &amp; data analysis</p>
       <h1 style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(2.1rem, 5.5vw, 3.4rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; color: #211524; margin: 0 0 24px; max-width: 24ch;">Five agents for one rug category</h1>
-      <p style="font-size: clamp(1.05rem, 2vw, 1.28rem); line-height: 1.6; color: #4b4150; max-width: 60ch; margin: 0 0 18px;">I built five n8n workflows around a single Wayfair category: shag rugs — node by node, from the node prompts and wiring instructions the program supplied. They run from a moodboard generator through trend and competitor research to a dashboard a category manager could open in a meeting. Each one ends in a document, not a demo.</p>
-      <p style="font-size: 0.9rem; line-height: 1.65; color: #716575; max-width: 58ch; margin: 0 0 34px; padding-left: 14px; border-left: 2px solid #ded4df;">The externship supplied the category, the program brief, the prompt for each node and instructions for how the nodes link — not working workflows. I assembled each one in n8n and kept iterating: when a run stopped mid-flow or the HTML came back malformed, I traced the failure to the node causing it and rewrote that node’s prompt until the workflow produced a usable output. Sample sizes are small on purpose (the competitor work compares ten products per retailer), so the findings are directional rather than market truth.</p>
+      <p style="font-size: clamp(1.05rem, 2vw, 1.28rem); line-height: 1.6; color: #4b4150; max-width: 60ch; margin: 0 0 18px;">I built five n8n workflows for one Wayfair category: shag rugs. The program supplied the brief, starter prompts, and wiring instructions; I assembled, debugged, and refined each workflow until it produced a usable output. Each one ends in something a category team could open and use.</p>
+      <p style="font-size: 0.9rem; line-height: 1.65; color: #716575; max-width: 58ch; margin: 0 0 34px; padding-left: 14px; border-left: 2px solid #ded4df;">When a run stopped mid-flow or the HTML came back malformed, I traced the failure to the node causing it and rewrote that node’s prompt. Sample sizes are small on purpose (the competitor work compares ten products per retailer), so read the findings as directional.</p>
       <ul style="display: flex; flex-wrap: wrap; gap: 14px 44px; padding: 20px 0; margin: 0; border-top: 1px solid #ded4df; border-bottom: 1px solid #ded4df; list-style: none; font-size: 0.85rem; color: #716575;">
         <li><b style="display: block; color: #211524; font-size: 0.95rem; font-weight: 700;">Extern × Wayfair</b>Program</li>
         <li><b style="display: block; color: #211524; font-size: 0.95rem; font-weight: 700;">Shag rugs</b>Category</li>
         <li><b style="display: block; color: #211524; font-size: 0.95rem; font-weight: 700;">n8n · OpenAI · Claude</b>Built with</li>
-        <li><b style="display: block; color: #211524; font-size: 0.95rem; font-weight: 700;">5 workflows · 4 reports · 1 dashboard</b>What came out</li>
+        <li><b style="display: block; color: #211524; font-size: 0.95rem; font-weight: 700;">5 workflows · 1 moodboard set · 3 reports · 1 dashboard</b>What came out</li>
       </ul>
       <p style="margin: 26px 0 0; font-size: 0.9rem;"><a href="#project-pipeline" style="color: #7f187f; font-weight: 600;">Jump to the five workflows ↓</a></p>
     </div>
@@ -97,8 +97,8 @@
   <section id="project-pipeline" style="padding: 90px clamp(24px, 6vw, 96px) 110px; background: #ffffff;">
     <div style="max-width: 760px; margin-bottom: 56px;">
       <span style="display: block; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 800; color: #7f187f; margin-bottom: 22px;">The five workflows</span>
-      <h2 style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -0.03em; margin: 0; font-weight: 700;">Each one feeds the next</h2>
-      <p style="margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: #716575;">P1 taught me the mechanics. P2 and P3 gathered the evidence. P4 turned it into campaign work, and P5 put the whole thing in front of a decision-maker. Pick a card to see the workflow behind it and what it produced.</p>
+      <h2 style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -0.03em; margin: 0; font-weight: 700;">From raw evidence to a decision</h2>
+      <p style="margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: #716575;">P1 was the warm-up. P2 and P3 gathered the evidence, and both P4 and P5 build on it. Pick a card to see the workflow behind it and what it produced.</p>
     </div>
 
     <div class="pipe-beam" style="margin-bottom: 80px; border-radius: 26px;">
@@ -190,6 +190,9 @@
             <div style="text-align: center;">
               <span style="display: block; color: #7f187f; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; margin-bottom: 9px;">The full report, as delivered</span>
               <button type="button" onClick="{{ toggleReport }}" style="background: #7f187f; color: #ffffff; border: 0; padding: 15px 20px; border-radius: 999px; font-weight: 700; box-shadow: 0 10px 24px hsl(300 68% 24% / 0.16); cursor: pointer; font-size: 15px; font-family: 'DM Sans', system-ui, sans-serif;">{{ reportToggleLabel }}</button>
+              <sc-if value="{{ reportNote }}" hint-placeholder-val="{{ false }}">
+                <p style="max-width: 62ch; margin: 16px auto 0; color: #716575; font-size: 0.85rem; line-height: 1.6;">{{ reportNote }}</p>
+              </sc-if>
             </div>
           </sc-if>
         </div>
@@ -245,7 +248,7 @@
       <a href="index.html#projects" style="display: flex; flex-direction: column; gap: 6px; padding: 26px 28px; border: 1px solid #7f187f; border-radius: 14px; background: #f3e7f3; text-decoration: none; transition: .22s ease;" style-hover="transform: translateY(-3px); box-shadow: 0 14px 34px hsl(300 68% 24% / 0.16);">
         <span style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7f187f;">All projects →</span>
         <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 1.15rem; font-weight: 700; color: #211524; line-height: 1.3;">Back to the full portfolio</span>
-        <span style="font-size: 0.88rem; color: #716575;">That is both Data &amp; AI projects. The illustration and design work sits in its own group</span>
+        <span style="font-size: 0.88rem; color: #716575;">Those are both of my data &amp; AI projects. The illustration and design work sits in its own group</span>
       </a>
     </div>
   </nav>
@@ -257,12 +260,13 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
+const SAMPLE_NOTE = 'Reading note: the price and color shares this report describes as the \u201ccatalog\u201d or \u201ccurrent assortment\u201d come from the nine Amazon listings sampled in P2, not from Wayfair\u2019s full range.';
 const PROJECTS = [
   { id: 'p1', number: 'P1', name: 'Prompt & Moodboard Generator', verb: 'Build', question: 'Can a one-line style idea come back as a finished rug moodboard?', input: 'A style idea typed into chat', output: 'AI-Generated Rug Moodboards', audience: 'Creative and category teams', highlight: 'Structured a loose style idea into a usable image prompt, then wired in an image API so the workflow returns moodboards instead of paragraphs.', insight: 'This is the one where I learned the plumbing: how to shape a prompt, connect a model, handle an API response, and get an image back out. Everything after it reuses those pieces.', workflow: 'assets/wayfair-case/workflows/p1.png', images: ['assets/wayfair-case/reports/p1_pic1.png', 'assets/wayfair-case/reports/p1_pic2.png'] },
-  { id: 'p2', number: 'P2', name: 'Trend Discovery', verb: 'Research', question: 'Which styles, materials, and price points are actually gaining ground?', input: 'Product listings, social signals, industry sources', output: 'Market Trend Discovery Report', audience: 'Category, sourcing, and marketing teams', highlight: 'Pulled product data, social signals, and industry articles through a multi-step AI pipeline so the trend read comes out as one report instead of a folder of tabs.', insight: 'Texture-led interiors are coming back. Updated neutrals sell broadly; design-forward premium shag is where there is room to stand out. That points to an assortment with an easy-to-reach neutral core and a smaller, more expressive premium tier.', workflow: 'assets/wayfair-case/workflows/p2.png', report: 'assets/wayfair-case/reports/p2.html' },
+  { id: 'p2', number: 'P2', name: 'Trend Discovery', verb: 'Research', question: 'Which styles, materials, and price points are actually gaining ground?', input: 'Product listings, social signals, industry sources', output: 'Market Trend Discovery Report', audience: 'Category, sourcing, and marketing teams', highlight: 'Pulled product data, social signals, and industry articles through a multi-step AI pipeline so the trend read comes out as one report instead of a folder of tabs.', insight: 'Texture-led interiors are coming back. Gray, cream, and black carry the volume; updated neutrals and bold gradients are where there is room to stand out. That points to an assortment with an easy-to-reach neutral core and a smaller, more expressive premium tier.', workflow: 'assets/wayfair-case/workflows/p2.png', report: 'assets/wayfair-case/reports/p2.html' },
   { id: 'p3', number: 'P3', name: 'Competitor Monitoring', verb: 'Compare', question: 'Where does Wayfair beat Amazon and Walmart, and where is it exposed?', input: 'Ten shag rugs per retailer, sampled directionally', output: 'Competitor Analysis Report', audience: 'Category strategy and sourcing teams', highlight: 'Compared price, product attributes, assortment, and reviews for ten shag rugs each from Wayfair, Amazon, and Walmart.', insight: 'Next to the other two, Wayfair reads designer-led, and that is a real position. The soft spots: thinner review counts, and almost nothing in the value tier.', workflow: 'assets/wayfair-case/workflows/p3.png', report: 'assets/wayfair-case/reports/p3.html' },
-  { id: 'p4', number: 'P4', name: 'Insights & Content', verb: 'Apply', question: 'What does this evidence actually tell the marketing team to make?', input: 'The trend and competitor reports', output: 'AI Insights & Content Report', audience: 'Marketing and creative teams', highlight: 'Read through Wayfair\u2019s blog and Instagram, then rebuilt an inherited agent so it writes campaign ideas and social copy that sound like the brand.', insight: 'The neutral core / design-forward premium split from P2 and P3 gave the content something to argue instead of describe. It also let me push the voice warmer than the agent\u2019s default.', workflow: 'assets/wayfair-case/workflows/p4.png', report: 'assets/wayfair-case/reports/p4.html' },
-  { id: 'p5', number: 'P5', name: 'Intelligence Dashboard', verb: 'Deliver', question: 'Who is going to read four long reports before a meeting?', input: 'The trend and competitor HTML reports', output: 'Interactive Category Intelligence Dashboard', audience: 'Category managers and leadership', highlight: 'Folded the earlier reports into one screen built for someone with ten minutes, not an afternoon.', insight: 'Same evidence, reorganized around what a category manager actually asks: what is moving, who is winning, where the opening is, what could go wrong, what to do next.', workflow: 'assets/wayfair-case/workflows/p5.png', report: 'assets/wayfair-case/reports/p5.html' }
+  { id: 'p4', number: 'P4', name: 'Insights & Content', verb: 'Apply', question: 'What does this evidence actually tell the marketing team to make?', input: 'The trend and competitor reports', output: 'AI Insights & Content Report', audience: 'Marketing and creative teams', highlight: 'Read through Wayfair\u2019s blog and Instagram, then reworked the workflow\u2019s prompts so it writes campaign ideas and social copy that sound like the brand.', insight: 'The neutral core / design-forward premium split from P2 and P3 gave the content something to argue instead of describe. It also let me push the voice warmer than the starter prompt\u2019s default.', workflow: 'assets/wayfair-case/workflows/p4.png', report: 'assets/wayfair-case/reports/p4.html', reportNote: SAMPLE_NOTE },
+  { id: 'p5', number: 'P5', name: 'Intelligence Dashboard', verb: 'Deliver', question: 'Who has time to read two long reports before a meeting?', input: 'The trend and competitor HTML reports', output: 'Interactive Category Intelligence Dashboard', audience: 'Category managers and leadership', highlight: 'Folded the trend and competitor reports into one screen built for someone with ten minutes, not an afternoon.', insight: 'Same evidence, reorganized around what a category manager actually asks: what is moving, who is winning, where the opening is, what could go wrong, what to do next.', workflow: 'assets/wayfair-case/workflows/p5.png', report: 'assets/wayfair-case/reports/p5.html', reportNote: SAMPLE_NOTE }
 ];
 
 const CARD_BASE = "width: calc(100% - 26px); min-height: 152px; text-align: left; padding: 18px 16px; border-radius: 18px; transition: .25s ease; cursor: pointer; font-family: 'DM Sans', system-ui, sans-serif;";
@@ -349,6 +353,7 @@ class Component extends DCLogic {
       }),
       report: p.report || '',
       hasReport: !!p.report,
+      reportNote: p.reportNote || '',
       hasImages: !!p.images,
       images: (p.images || []).map((src, i) => ({
         src,
@@ -379,8 +384,8 @@ class Component extends DCLogic {
       frameStyle: 'display: block; width: 100%; border: 0; overflow: hidden; transition: height .25s ease; height: ' + s.frameHeight + 'px',
       onReportLoad: this.measureFrame,
       backToNav: () => this.scrollToPipeline(),
-      nextEyebrow: last ? 'That is all five' : 'Next in the chain',
-      nextBlurb: last ? 'Start over from P1 if you skipped ahead' : 'The output of this one becomes the input of the next',
+      nextEyebrow: last ? 'That is all five' : 'Next up',
+      nextBlurb: last ? 'Start over from P1 if you skipped ahead' : 'See what the next workflow does',
       nextKicker: last ? 'Back to P1' : 'Next project',
       nextLabel: next.number + ' · ' + next.name + ' →',
       goNext: () => { this.select(next.id); this.scrollToPipeline(); }
