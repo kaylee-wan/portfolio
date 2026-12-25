@@ -15,7 +15,6 @@ Static build. No dependencies, no build step — upload this folder's contents a
 | `index.html` | Main portfolio |
 | `project-amazon.html` | It Was Never the Pay — People Analytics & Attrition Root-Cause (Amazon) |
 | `project-wayfair.html` | AI Agents for Market Intelligence — Wayfair |
-| `project-bio-tshirt.html` | Orientation Leaders' T-Shirt Design |
 | `project-crn-poster.html` | Pride Month Event Poster |
 | `project-illustrations.html` | Houses, Drawn from Photographs |
 | `support.js`, `image-slot.js` | Runtime used by the pages |
